@@ -33,11 +33,12 @@ try:
         print(newtext)
         print("")
         print("---")
-        new_file = input("Enter new file name (or empy): ")
+        new_file = input("Enter new file name (or empty): ")
         if new_file == "":
-            print("Not saving data")
+            print("Not saving data.")
         else:
             print("Saving data to", f"'{new_file}'")
+            file = new_file
             new = open(new_file, "w")
             new.write(newtext)
             new.close()

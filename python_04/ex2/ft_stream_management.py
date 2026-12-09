@@ -34,12 +34,15 @@ try:
         print(newtext)
         print("")
         print("---")
-        print("Enter new file name (or empy): ", end="")
+        print("Enter new file name (or empty): ", end="")
         sys.stdout.flush()
         new_file = sys.stdin.readline()
-        new_file = new_file[:-1]
+        for c in new_file:
+            pass
+        if c == "\n":
+            new_file = new_file[:-1]
         if new_file == "":
-            print("Not saving data")
+            print("Not saving data.")
         else:
             print("Saving data to", f"'{new_file}'")
             try:
@@ -48,6 +51,8 @@ try:
                 new.close()
                 print("Data saved in file", f"'{new_file}'.")
             except PermissionError as e:
+                print(errprefix, f"'{new_file}':", e, file=sys.stderr)
+            except FileNotFoundError as e:
                 print(errprefix, f"'{new_file}':", e, file=sys.stderr)
     except FileNotFoundError as e:
         print(errprefix, f"'{file}':", e, file=sys.stderr)
